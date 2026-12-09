@@ -98,5 +98,5 @@ Acessa `http://localhost:5173`. É necessário que o back-end esteja rodando em 
 ## Próximos passos
 
 - [ ] Regra de capacidade de sala (limite de alunos por turma calculado a partir da metragem da sala)
-- [ ] Estilização do front-end
+- [ ] Estilização do front-end, em desnevovlimento
 - [ ] Autenticação com Spring Security + JWT (login de professores/coordenação)
