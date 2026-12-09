@@ -2,6 +2,8 @@ package br.com.mildevs.sistema_escolar_api.controller;
 
 import br.com.mildevs.sistema_escolar_api.DTO.AlunoDTO.AlunoRequestDTO;
 import br.com.mildevs.sistema_escolar_api.DTO.AlunoDTO.AlunoResponseDTO;
+import br.com.mildevs.sistema_escolar_api.DTO.Turma.TurmaResponseDTO;
+import br.com.mildevs.sistema_escolar_api.DTO.Turma.TurmaResumoDTO;
 import br.com.mildevs.sistema_escolar_api.entity.Aluno;
 import br.com.mildevs.sistema_escolar_api.entity.Turma;
 import br.com.mildevs.sistema_escolar_api.repository.AlunoRepository;
@@ -11,6 +13,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
@@ -26,11 +29,20 @@ public class AlunoController {
     private TurmaRepository turmaRepository;
 
     private AlunoResponseDTO toRespondeDTO(Aluno aluno) {
+
+        List<TurmaResumoDTO> turmasDTO = Collections.emptyList();
+        if (aluno.getTurmas() != null) {
+            turmasDTO = aluno.getTurmas().stream()
+                    .map(t -> new TurmaResumoDTO(t.getCodTurma(), t.getNome()))
+                    .toList();
+        }
+
         return new AlunoResponseDTO(
                 aluno.getMatricula(),
                 aluno.getNome(),
                 aluno.getSerie(),
-                aluno.getDataNascimento()
+                aluno.getDataNascimento(),
+                turmasDTO
         );
     }
 
