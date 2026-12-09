@@ -1,4 +1,4 @@
-# Sistema Escolar
+# Sistema Escolar - Em Desenvolvimento
 
 Sistema de gestão escolar full stack, migrado de uma aplicação de console em Java (DAO + JDBC/Hibernate puro) para uma arquitetura moderna com **API REST em Spring Boot** e **front-end em React**.
 
