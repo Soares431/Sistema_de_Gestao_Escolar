@@ -40,28 +40,30 @@ function ProfessoresPages() {
             });
     }
 
-    return (
+     return (
         <div>
-            <h3>Professores Cadasstrados</h3>
-            {professores.map(prof => (
-                <li key={prof.codProfessor}>
-                    {prof.nome} | Professor de: {prof.disciplina} 
-                    <button onClick={() => setProfessorEditando(prof)} style={{ marginLeft: '4px' }}>
-                        Editar
-                    </button>
-                    <button onClick={() => handleDeletar(prof.codProfessor)} style={{ marginLeft: '4px' }}>
-                        Excluir
-                    </button>
-                </li>
-            ))}
-            <hr style={{ marginLeft: "4px" }}></hr>
+            <h1>Professores Cadasstrados</h1>
+            <ul>
+                {professores.map(prof => (
+                    <li key={prof.codProfessor}>
+                        {prof.nome} — {prof.disciplina} 
+                        <button onClick={() => setProfessorEditando(prof)} style={{ marginLeft: '8px' }}>
+                            Editar
+                        </button>
+                        <button onClick={() => handleDeletar(prof.codProfessor)} style={{ marginLeft: '4px' }}>
+                            Excluir
+                        </button>
+                    </li>
+                ))}
+            </ul>
+
             <ProfessorForm
                 professorEditando={professorEditando}
                 onSalvo={handleSalvo}
                 onCancelar={() => setProfessorEditando(null)}
             />
         </div>
-    );
+    ); 
 }
 
 export default ProfessoresPages;

@@ -67,26 +67,26 @@ function ProfessorForm({ professorEditando, onSalvo, onCancelar }) {
             {erro && <p style={{ color: 'red' }}>{erro}</p>}
 
             <div>
-                <label style={{ marginRight: "20px" }}>Nome: </label>
+                <label>Nome: </label>
                 <input type="text" value={nome} onChange={(e) => setNome(e.target.value)} required />
             </div>
 
             <div>
-                <label style={{ marginRight: "20px" }}>Telefone para Contato: </label>
+                <label>Telefone para Contato: </label>
                 <input type="text" value={telefone} onChange={(e) => setTelefone(e.target.value)} required />
             </div>
 
             <div>
-                <label style={{ marginRight: "20px" }}>Nivel de Graduação: </label>
+                <label>Nivel de Graduação: </label>
                 <input type="text" value={nivelGraduacao} onChange={(e) => setNivelGraduacao(e.target.value)} required />
             </div>
 
             <div>
-                <label style={{ marginRight: "20px" }}>Salario: </label>
+                <label>Salario: </label>
                 <input type="number" value={salario} onChange={(e) => setSalario(e.target.value)} required />
             </div>
             <div>
-                <label style={{ marginRight: "20px" }}>Disciplina: </label>
+                <label>Disciplina: </label>
                 <input type="text" value={disciplina} onChange={(e) => setDisciplina(e.target.value)} required />
             </div>
 

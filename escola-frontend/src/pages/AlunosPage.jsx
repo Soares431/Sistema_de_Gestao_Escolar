@@ -1,13 +1,10 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
 import AlunoForm from "../components/AlunoForm";
-import AlunoTurmasSelector from "../components/AlunoTurmasSelector";
 
 function AlunosPages() {
     const [alunos, setAlunos] = useState([]);
     const [alunoEditando, setAlunoEditando] = useState(null);
-    const [alunoGerenciandoTurmas, setAlunoGerenciandoTurmas] = useState(null);
-    const [mostrarTurmas, setMostrarTurmas] = useState(false);
 
     function carregarAlunos() {
         axios.get('http://localhost:8080/alunos')
@@ -21,6 +18,7 @@ function AlunosPages() {
 
     function handleSalvo(alunoSalvo) {
         if (alunoEditando) {
+            // Atualiza o aluno editado na lista, sem precisar buscar tudo de novo
             setAlunos(alunos.map(a => a.matricula === alunoSalvo.matricula ? alunoSalvo : a));
             setAlunoEditando(null);
         } else {
@@ -42,65 +40,31 @@ function AlunosPages() {
             });
     }
 
-    function VinculoAlterado(matricula) {
-        axios.get(`http://localhost:8080/alunos/${matricula}`)
-            .then(response => {
-                setAlunoGerenciandoTurmas(response.data);
-                // setAlunos(alunos.map(a => a.matricula === matricula ? response.data : a));
-                const alunosCopia = [...alunos];
-                for(let i = 0; i < alunosCopia.length; i++){
-                    if(alunosCopia[i].matricula === matricula){
-                        alunosCopia[i] = response.data;
-                        break;
-                    }
-                }
-
-                setAlunos(alunosCopia);
-            })
-            .catch(error => console.error("Erro ao atualizar a turma"));
-    }
-
     return (
         <div>
-            <h3>Alunos cadastrados</h3>
+            <h1>Alunos cadastrados</h1>
             <ul>
                 {alunos.map(aluno => (
                     <li key={aluno.matricula}>
-                        <p >ID {aluno.matricula} - {aluno.nome} — {aluno.serie} <br /></p>
-                        <button onClick={() => setAlunoEditando(aluno)} style={{ marginLeft: '4px' }}>
+                        {aluno.nome} — {aluno.serie}
+                        <button onClick={() => setAlunoEditando(aluno)} style={{ marginLeft: '8px' }}>
                             Editar
                         </button>
                         <button onClick={() => handleDeletar(aluno.matricula)} style={{ marginLeft: '4px' }}>
                             Excluir
                         </button>
-                        <button onClick={() => setAlunoGerenciandoTurmas(aluno)} style={{ marginLeft: '4px' }}>
-                            Gerenciar Turmas
-                        </button>
                     </li>
-
-
                 ))}
             </ul>
-            <hr style={{ marginLeft: "4px" }}></hr>
+
             <AlunoForm
                 alunoEditando={alunoEditando}
                 onSalvo={handleSalvo}
                 onCancelar={() => setAlunoEditando(null)}
             />
-
-            {alunoGerenciandoTurmas && (
-                <div style={{ marginTop: '15px', borderTop: '1px solid #ccc', paddingTop: '10px' }}>
-                    <AlunoTurmasSelector
-                        aluno={alunoGerenciandoTurmas}
-                        onVinculoAlterado={() => VinculoAlterado(alunoGerenciandoTurmas.matricula)}
-                        OnCancel={() => setAlunoGerenciandoTurmas(null)}
-                    />
-                </div>
-            )}
-
-
         </div>
-    );
+    ); 
+
 
 };
 

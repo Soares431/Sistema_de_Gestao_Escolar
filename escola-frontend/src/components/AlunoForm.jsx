@@ -54,29 +54,29 @@ function AlunoForm({ alunoEditando, onSalvo, onCancelar }) {
   }
 
   return (
-    <form onSubmit={handleSubmit} >
+    <form onSubmit={handleSubmit}>
       <h2>{alunoEditando ? 'Editar Aluno' : 'Cadastrar Aluno'}</h2>
 
       {erro && <p style={{ color: 'red' }}>{erro}</p>}
 
       <div>
-        <label style={{marginRight: "20px" }}>Nome: </label>
+        <label>Nome: </label>
         <input type="text" value={nome} onChange={(e) => setNome(e.target.value)} required />
       </div>
 
       <div>
-        <label style={{ marginRight: "20px" }}>Série: </label>
+        <label>Série: </label>
         <input type="text" value={serie} onChange={(e) => setSerie(e.target.value)} required />
       </div>
 
       <div>
-        <label style={{ marginRight: "20px" }}>Data de Nascimento: </label>
+        <label>Data de Nascimento: </label>
         <input type="date" value={dataNascimento} onChange={(e) => setDataNascimento(e.target.value)} required />
       </div>
 
       <button type="submit">{alunoEditando ? 'Salvar alterações' : 'Cadastrar'}</button>
       {alunoEditando && (
-        <button type="button" onClick={onCancelar} style={{ marginLeft: '8px'}}>
+        <button type="button" onClick={onCancelar} style={{ marginLeft: '8px' }}>
           Cancelar
         </button>
       )}
