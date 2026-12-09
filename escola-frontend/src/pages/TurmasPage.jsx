@@ -50,12 +50,12 @@ function TurmasPages() {
     }
 
     return (
-        <div>
-            <h1>Turmas cadastrados</h1>
+        <div style={{ textAlign: "left", marginLeft: "4px" }}>
+            <h3>Turmas cadastrados</h3>
             <ul style={{ textAlign: 'left', listStylePosition: 'inside' }}>
                 {turmas.map(turma => (
                     <li key={turma.codTurma}>
-                        ID: {turma.codTurma} | {turma.nome} --  {turma.professor.nome}
+                        ID: {turma.codTurma} | {turma.nome} - {turma.professor.nome}
                         <button onClick={() => setTurmaEditando(turma)} style={{ marginLeft: '8px' }}>
                             Editar
                         </button>
@@ -65,10 +65,10 @@ function TurmasPages() {
                     </li>
                 ))}
             </ul>
+            <hr style={{ marginLeft: "4px" }}></hr>
 
-   
 
-            <h2>Professores no sistema </h2>
+            <h3>Professores disponivel no sistema </h3>
             <ul style={{ textAlign: 'left', listStylePosition: 'inside' }}>
                 {totalProfessores.map(prof => (
                     <li key={prof.codProfessor}>
@@ -76,7 +76,7 @@ function TurmasPages() {
                     </li>
                 ))}
             </ul>
-
+            <hr style={{ marginLeft: "4px" }}></hr>
             <TurmaForm
                 turmaEditando={turmaEditando}
                 onSalvo={handleSalvo}

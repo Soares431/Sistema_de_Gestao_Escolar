@@ -12,11 +12,15 @@ function App() {
 
   return (
     <div>
-      <Link to="/alunos">Alunos</Link> <br />
-      <Link to="/professores">Professores</Link> <br />
-      <Link to="/turmas">Turmas</Link> <br />
-      <Link to="/salas">Salas</Link> <br />
-
+      <Link to="/alunos">Alunos</Link>
+      <label> | </label>
+      <Link to="/professores">Professores</Link>
+      <label> | </label>
+      <Link to="/turmas">Turmas</Link>
+      <label> | </label>
+      <Link to="/salas">Salas</Link>
+      
+      <hr style={{ marginLeft: "4px" }}></hr>
 
       <Routes>
         <Route path='/alunos' element={<AlunosPages />}></Route>

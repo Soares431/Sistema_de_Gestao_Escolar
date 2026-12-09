@@ -63,7 +63,7 @@ function TurmaForm({ turmaEditando, onSalvo, onCancelar }) {
   }
 
   return (
-    <form onSubmit={handleSubmit}>
+    <form onSubmit={handleSubmit} >
       <h2>{turmaEditando ? 'Editar Turma' : 'Cadastrar Turma'}</h2>
 
       {erro && <p style={{ color: 'red' }}>{erro}</p>}

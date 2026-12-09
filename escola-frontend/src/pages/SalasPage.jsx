@@ -25,12 +25,6 @@ function SalasPage() {
         CarregarTurmas();
     }, []);
 
-    function obterTurmasSemSalas() {
-        return (
-            SalaForm.obterTurmasSemSalas(salas, totalTurmas)
-        );
-    }
-
     function handleSalvo(salasAlvo) {
         if (salaEditando) {
             // Atualiza o salas editado na lista, sem precisar buscar tudo de novo
@@ -73,24 +67,26 @@ function SalasPage() {
             </ul>
 
             {turmasSemSala.length > 0 || salaEditando ? (
-                <h4 style={{ textAlign: "left" }}>
-                    Turmas no Sistema
-                </h4>,
-                <ul style={{ textAlign: 'left', listStylePosition: 'inside' }}>
+                <>
+                    <h4 style={{ textAlign: "left" }}>
+                        Turmas no Sistema
+                    </h4>
                     <ul style={{ textAlign: 'left', listStylePosition: 'inside' }}>
-                        {turmasSemSala.map(turma => (
-                            <li key={turma.codTurma}>
-                                <label>ID: {turma.codTurma} | {turma.nome}</label>
-                            </li>
-                        ))}
+                        <p style={{ textAlign: 'left', listStylePosition: 'inside' }}>
+                            {turmasSemSala.map(turma => (
+                                <li key={turma.codTurma}>
+                                    <label>ID: {turma.codTurma} | {turma.nome}</label>
+                                </li>
+                            ))}
+                        </p>
                     </ul>
-                </ul>,
-                <SalaForm
-                    salaEditando={salaEditando}
-                    turmasSemSala={turmasSemSala}
-                    onSalvo={handleSalvo}
-                    onCancelar={() => setSalaEditando(null)}
-                />
+                    <SalaForm
+                        salaEditando={salaEditando}
+                        turmasDisponivel={turmasSemSala}
+                        onSalvo={handleSalvo}
+                        onCancelar={() => setSalaEditando(null)}
+                    />
+                </>
             ) : (
                 <label>Sem turmas disponivel!</label>
             )}

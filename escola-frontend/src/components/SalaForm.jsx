@@ -25,7 +25,7 @@ function SalaForm({ salaEditando, turmasDisponivel = [], onSalvo, onCancelar }) 
     useEffect(() => {
         if (salaEditando) {
             setLargura(salaEditando.largura || "");
-            setComprimento(salaEditando.comprimento) || "";
+            setComprimento(salaEditando.comprimento || "");
             setAltura(salaEditando.altura || "");
 
 
@@ -87,7 +87,7 @@ function SalaForm({ salaEditando, turmasDisponivel = [], onSalvo, onCancelar }) 
 
     return (
         <form onSubmit={handleSubmit}>
-            <h2>{salaEditando ? 'Editar Aluno' : 'Cadastrar Aluno'}</h2>
+            <h2>{salaEditando ? 'Editar Sala' : 'Cadastrar Sala'}</h2>
 
             {erro && <p style={{ color: 'red' }}>{erro}</p>}
 
